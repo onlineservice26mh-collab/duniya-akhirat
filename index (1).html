@@ -15,26 +15,26 @@
 :root[data-theme="dark"]{--bg:#070b09;--card:#101713;--ink:#eaf3ee;--mute:#9bb0a6;--line:#1f2d26;--d:#2e5b46;--dt:#a9dcc2;--a:#178a57;--at:#5fd49b;--bad:#ff8a80;--dsoft:#16231c;--asoft:#10291d;--bsoft:#3a1f1d;color-scheme:dark}
 *{box-sizing:border-box}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif}
-.wrap{max-width:640px;margin:0 auto;padding:16px 14px 90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.65 "Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif}
+.wrap{max-width:640px;margin:0 auto;padding:16px 14px 130px}
 .hero{background:#fff;color:#000;border:2px solid var(--a);border-bottom-width:6px;border-radius:16px;padding:16px 16px 14px;margin:2px 0 8px}
-.bism{margin:0;font-family:serif;font-size:19px;line-height:1.8;color:var(--a);text-align:center}
-.hero h1{font-size:26px;margin:2px 0 2px;color:#000;text-align:center}
-.sub{color:var(--mute);margin:0;font-size:14px}.hero .sub{color:#333;text-align:center}
-nav{display:flex;gap:6px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:8px 0;z-index:5}
-nav button{flex:1;padding:10px 4px;border:1.5px solid var(--a);background:var(--card);color:var(--ink);border-radius:10px;font:inherit;font-weight:600;cursor:pointer}
+.bism{margin:0;font-family:serif;font-size:23px;line-height:1.8;color:var(--a);text-align:center}
+.hero h1{font-size:30px;margin:2px 0 2px;color:#000;text-align:center}
+.sub{color:var(--mute);margin:0;font-size:17px}.hero .sub{color:#333;text-align:center}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;gap:6px;background:#fff;border-top:3px solid var(--a);padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));z-index:20}
+nav button{flex:1;padding:7px 4px;border:2px solid var(--a);background:var(--card);color:var(--ink);border-radius:12px;font:inherit;font-size:17px;font-weight:600;cursor:pointer;line-height:1.3}
 nav button.on[data-t="today"]{background:var(--a);color:#fff;border-color:var(--a)}
 nav button.on[data-t="d"]{background:var(--d);color:#fff;border-color:var(--d)}
 nav button.on[data-t="a"]{background:var(--a);color:#fff;border-color:var(--a)}
 section{background:var(--card);border:2px solid var(--a);border-radius:12px;padding:14px;margin:12px 0}
-h2{font-size:17px;margin:0 0 8px;color:var(--ink)}
+h2{font-size:21px;margin:0 0 8px;color:var(--ink)}
 .bar{height:8px;background:var(--line);border-radius:6px;overflow:hidden;margin:8px 0 4px}
 .bar i{display:block;height:100%;background:var(--a);transition:width .3s}
 .row{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
 .row:first-of-type{border-top:0}
 .row label{flex:1;display:flex;gap:10px;align-items:center;cursor:pointer}
 input[type=checkbox]{width:22px;height:22px;accent-color:var(--a);flex:none}
-.tag{font-size:12px;padding:1px 8px;border-radius:10px;background:var(--dsoft);color:var(--dt);white-space:nowrap}
+.tag{font-size:14px;padding:1px 8px;border-radius:10px;background:var(--dsoft);color:var(--dt);white-space:nowrap}
 .tag.a{background:var(--asoft);color:var(--at)}
 .tag.late{background:var(--bsoft);color:var(--bad);font-weight:600}
 .miss{border-color:var(--bad);background:var(--bsoft)}
@@ -48,8 +48,8 @@ textarea{min-height:64px;resize:vertical}
 .btn{padding:10px 16px;border:0;border-radius:8px;background:var(--a);color:#fff;font:inherit;font-weight:600;cursor:pointer}
 .btn.d{background:var(--d);color:#fff}.btn.a{background:var(--a);color:#fff}
 .x{border:0;background:none;color:var(--mute);font-size:20px;cursor:pointer;padding:0 6px}
-.empty{color:var(--mute);margin:4px 0;font-size:14px}
-.log{padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.empty{color:var(--mute);margin:4px 0;font-size:16px}
+.log{padding:8px 0;border-top:1px solid var(--line);font-size:17px}
 .log:first-of-type{border-top:0}
 .log b{display:block}
 button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--d);outline-offset:2px}
@@ -60,9 +60,9 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 <div class="hero"><p class="bism">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p><h1>দুনিয়া ও আখেরাত</h1>
 <p class="sub" id="date"></p></div>
 <nav>
-<button data-t="today">আজ</button>
-<button data-t="d">দুনিয়া</button>
-<button data-t="a">আখেরাত</button>
+<button data-t="today">🏠<br>হোম</button>
+<button data-t="d">💼<br>দুনিয়া</button>
+<button data-t="a">🕌<br>আখেরাত</button>
 </nav>
 <main id="app"></main>
 </div>
@@ -70,7 +70,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 (function(){
 var KEY="duniya-akhirat-v1";
 var S=load();
-var tab="today",ed=null,el=null,sub="q";
+var tab="today",ed=null,el=null,sub="q",os=null;
 function load(){
   try{var r=localStorage.getItem(KEY);if(r)return JSON.parse(r)}catch(e){}
   var n=0;function t(x,y,z){return{id:"t"+(n++),t:x,type:y,time:z||""}}
@@ -98,7 +98,7 @@ function goalList(type,label,ph){
   h+='<div class="add"><input type="text" id="g-'+type+'" placeholder="'+ph+'"><button class="btn '+(type==="s"||type==="d"?"d":"a")+'" data-act="addgoal" data-type="'+type+'">যোগ করুন</button></div></section>';
   return h;
 }
-function viewToday(){return dailyView()+viewToday0()}
+function viewToday(){return ptCard()+dailyView()+viewToday0()}
 function viewToday0(){
   var T=today(),Y=yest(),all=S.tasks,dn=all.filter(function(t){return isDone(T,t.id)}).length;
   var pct=all.length?Math.round(dn/all.length*100):0;
@@ -142,8 +142,8 @@ var Q=[
 ];
 function quranView(){var m=S.mem||{};var h='<section><h2>কুরআনের সূরা</h2><p class="empty">সূরা ৯৩ থেকে ১১৪ (আরও যোগ হবে)। সূরার নামে চাপ দিলে খুলবে।</p>';
   var mc=Q.filter(function(s){return m[s[0]]}).length;h+='<div class="bar"><i id="memb" style="width:'+Math.round(mc/Q.length*100)+'%"></i></div><p class="empty" id="memt">মুখস্থ: '+mc+'/'+Q.length+' সূরা</p>';
-  Q.forEach(function(s,qi){h+='<details style="border-top:1px solid var(--line);padding:8px 0"><summary style="cursor:pointer;font-weight:600">'+s[0]+'. '+s[1]+' ('+s[3].length+' আয়াত)</summary>';
-    s[3].forEach(function(a,i){h+='<p style="margin:10px 0 2px;font-size:22px;line-height:2;direction:rtl;text-align:right;font-family:serif">'+a+'</p><p style="margin:0;color:var(--mute)">'+(i+1)+'. '+s[4][i]+'</p>'});
+  h+=longView();Q.forEach(function(s,qi){h+='<details id="sr-'+s[0]+'" style="border-top:1px solid var(--line);padding:8px 0"><summary style="cursor:pointer;font-weight:600">'+s[0]+'. '+s[1]+' ('+s[3].length+' আয়াত)</summary>';
+    s[3].forEach(function(a,i){h+='<p style="margin:10px 0 2px;font-size:27px;line-height:2;direction:rtl;text-align:right;font-family:serif">'+a+'</p><p style="margin:0;color:var(--mute)">'+(i+1)+'. '+s[4][i]+'</p>'});
     h+='<p style="margin:12px 0 4px"><b>সারমর্ম:</b> '+s[5]+'</p><p style="margin:6px 0"><b>শানে নুযুল ও তাফসীর:</b> '+QT[qi]+'</p>'+vpBtn("q",qi)+'<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" data-act="mem" data-id="'+s[0]+'"'+(m[s[0]]?' checked':'')+'>মুখস্থ হয়েছে</label></details>'});
   return h+'</section>'}
 var QT=[
@@ -271,10 +271,10 @@ var P=[
 ['দোয়া','بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا','হে আল্লাহ, আপনার নামেই আমি মরি (ঘুমাই) এবং বাঁচি (জাগি)।','সহিহ বুখারি ৬৩২৪ (হুজাইফা রা.)','সহিহ',0]
 ]}
 ];
-function itemHtml(x,k){return '<div style="margin:12px 0;padding-top:10px;border-top:1px dashed var(--line)"><span class="tag'+(x[0]==="দোয়া"?" a":"")+'">'+x[0]+'</span> <span class="tag'+(x[5]?" late":" a")+'">'+x[4]+'</span><p style="margin:8px 0 2px;font-size:21px;line-height:2;direction:rtl;text-align:right;font-family:serif">'+x[1]+'</p><p style="margin:0;color:var(--mute)">'+x[2]+'</p><p style="margin:4px 0 0;font-size:13px;color:var(--mute)">সূত্র: '+x[3]+'</p><label style="display:flex;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" data-act="rec2" data-k="'+k+'"'+(isDone(today(),"r_"+k)?' checked':'')+'>আজ পড়া হয়েছে</label></div>'}
+function itemHtml(x,k){return '<div style="margin:12px 0;padding-top:10px;border-top:1px dashed var(--line)"><span class="tag'+(x[0]==="দোয়া"?" a":"")+'">'+x[0]+'</span> <span class="tag'+(x[5]?" late":" a")+'">'+x[4]+'</span><p style="margin:8px 0 2px;font-size:26px;line-height:2;direction:rtl;text-align:right;font-family:serif">'+x[1]+'</p><p style="margin:0;color:var(--mute)">'+x[2]+'</p><p style="margin:4px 0 0;font-size:15px;color:var(--mute)">সূত্র: '+x[3]+'</p><label style="display:flex;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" data-act="rec2" data-k="'+k+'"'+(isDone(today(),"r_"+k)?' checked':'')+'>আজ পড়া হয়েছে</label></div>'}
 function prayerView(){var T=today(),h='<section><h2>পাঁচ ওয়াক্ত নামাজ ও তিলাওয়াত</h2><p class="empty">ওয়াক্তের নামে চাপ দিলে সূরা, ফজিলত ও দোয়া খুলবে। সবুজ ট্যাগ মানে বিশ্বস্ত সূত্র, লাল ট্যাগ মানে দুর্বল বা মতভেদপূর্ণ।</p>';
   h+='<details style="border-top:1px solid var(--line);padding:8px 0"><summary style="cursor:pointer;font-weight:600">সব ফরজ নামাজের পরে (প্রতি ওয়াক্তে)</summary>'+PS.map(function(x,j){return itemHtml(x,"s"+j)}).join('')+'</details>';
-  P.forEach(function(p,i){h+='<details style="border-top:1px solid var(--line);padding:8px 0"><summary style="cursor:pointer;font-weight:600">'+p.n+' — '+p.s+'</summary><p style="margin:8px 0">'+p.c+' · <a style="color:var(--dt)" href="'+p.u+'" target="_blank" rel="noopener">quran.com-এ পড়ুন</a></p><p class="empty">'+p.note+'</p><label style="display:flex;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" data-act="rec" data-i="'+i+'"'+(isDone(T,"rec"+i)?' checked':'')+'>আজ তিলাওয়াত হয়েছে</label>'+p.items.map(function(x,j){return itemHtml(x,"p"+i+"_"+j)}).join('')+'</details>'});
+  P.forEach(function(p,i){h+='<details style="border-top:1px solid var(--line);padding:8px 0"><summary style="cursor:pointer;font-weight:600">'+p.n+' — '+p.s+'</summary><p style="margin:8px 0">'+p.c+' · <a style="color:var(--dt)" href="'+p.u+'" target="_blank" rel="noopener">quran.com-এ পড়ুন</a></p><p style="margin:4px 0"><button class="btn a" data-act="gosr" data-n="'+PKN[i]+'">অ্যাপে এই সূরা খুলুন</button></p><p class="empty">'+p.note+'</p><label style="display:flex;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" data-act="rec" data-i="'+i+'"'+(isDone(T,"rec"+i)?' checked':'')+'>আজ তিলাওয়াত হয়েছে</label>'+p.items.map(function(x,j){return itemHtml(x,"p"+i+"_"+j)}).join('')+'</details>'});
   return h+'</section>'}
 var RM=[
 ['সপ্তাহ ১: ভিত্তি ও AI',[
@@ -320,7 +320,7 @@ function roadmapView(){var rd=S.rd||{},all=rmAll(),dn=0,cur=0,i,d,n=0;
   if(cur){d=all[cur-1];h+='<div style="border:2px solid var(--a);border-radius:12px;padding:12px;margin:10px 0"><span class="tag a">আজকের পাঠ · দিন '+cur+'</span><p style="margin:8px 0 2px"><b>'+d[0]+'</b></p><p style="margin:0">'+d[1]+'</p><div class="add"><button class="btn a" data-act="rd" data-n="'+cur+'">আজকের পাঠ শেষ হয়েছে</button></div></div>'}
   else h+='<p><b>আলহামদুলিল্লাহ, ৩০ দিন শেষ।</b> নতুন ধাপের জন্য আমাকে বলুন।</p>';
   RM.forEach(function(w){var op=cur>n&&cur<=n+w[1].length;h+='<details'+(op?' open':'')+' style="border-top:1px solid var(--line);padding:8px 0"><summary style="cursor:pointer;font-weight:600">'+w[0]+'</summary>';
-    w[1].forEach(function(x,j){var k=n+j+1;h+='<div class="row"><label><input type="checkbox" data-act="rdc" data-n="'+k+'"'+(rd[k]?' checked':'')+'><span><b>দিন '+k+':</b> '+x[0]+'<br><small style="color:var(--mute)">'+x[1]+'</small></span></label></div>'});
+    w[1].forEach(function(x,j){var k=n+j+1;h+='<div class="row"><label><input type="checkbox" data-act="rdc" data-n="'+k+'"'+(rd[k]?' checked':'')+'><span><b>দিন '+k+':</b> '+x[0]+'<br><small style="color:var(--mute);font-size:16px">'+x[1]+'</small></span></label></div>'});
     n+=w[1].length;h+='</details>'});
   return h+'</section>'}
 Q=[
@@ -344,14 +344,60 @@ H=H.concat([
 ['মৃত্যুকে বেশি স্মরণ করো','أَكْثِرُوا ذِكْرَ هَاذِمِ اللَّذَّاتِ: الْمَوْتَ','স্বাদ বিনষ্টকারী (মৃত্যু)-কে বেশি করে স্মরণ করো।','সুনানে তিরমিজি ২৩০৭ (আবু হুরায়রা রা.), হাসান','মৃত্যুর স্মরণ দুনিয়ার মোহ কমায় ও আখিরাতের প্রস্তুতি বাড়ায়।']
 ]);
 function dailyView(){var n=Math.floor((Date.now()-new Date().getTimezoneOffset()*60000)/86400000),s=Q[n%Q.length],x=H[n%H.length];
-  return '<section><h2>আজকের সূরা ও হাদিস</h2><p style="margin:0 0 4px"><b>সূরা '+s[1]+' ('+s[0]+')</b></p><p class="empty" style="margin:0 0 10px">'+s[5]+'</p><p style="margin:0 0 4px"><b>হাদিস: '+x[0]+'</b></p><p style="margin:0;font-size:20px;line-height:2;direction:rtl;text-align:right;font-family:serif">'+x[1]+'</p><p style="margin:4px 0 0;color:var(--mute)">'+x[2]+'</p><p style="margin:4px 0 0;font-size:13px;color:var(--mute)">সূত্র: '+x[3]+'</p></section>'}
+  return '<section><h2>আজকের সূরা ও হাদিস</h2><p style="margin:0 0 4px"><b>সূরা '+s[1]+' ('+s[0]+')</b></p><p class="empty" style="margin:0 0 10px">'+s[5]+'</p><p style="margin:0 0 4px"><b>হাদিস: '+x[0]+'</b></p><p style="margin:0;font-size:25px;line-height:2;direction:rtl;text-align:right;font-family:serif">'+x[1]+'</p><p style="margin:4px 0 0;color:var(--mute)">'+x[2]+'</p><p style="margin:4px 0 0;font-size:15px;color:var(--mute)">সূত্র: '+x[3]+'</p></section>'}
+var PKN=['৩৬','৮৫','১০৩','৫৬','৬৭'];
+var QL=[
+['৩৬','ইয়াসিন','৮৩ আয়াত','https://quran.com/36','রিসালাত, তাওহিদ ও আখিরাত, এই তিন মূল বিষয় নিয়ে সূরা। এক জনপদের লোকদের কাছে প্রেরিত দূতদের কাহিনি, মানুষকে সতর্ক করা, আল্লাহর নিদর্শন (মৃত জমিন জীবিত করা, রাত-দিন, সূর্য-চাঁদ) এবং কিয়ামত ও পুনরুত্থানের বর্ণনা আছে। শেষে বলা হয়েছে, আল্লাহ কিছু করতে চাইলে বলেন ‘হও’, আর তা হয়ে যায় (আয়াত ৮২)।','মক্কি সূরা। অনেকে একে ‘কুরআনের হৃদয়’ বলেন, তবে এ সম্পর্কিত হাদিস দুর্বল (পাঁচ ওয়াক্ত অংশে দেখুন)। শিক্ষা: আখিরাতে বিশ্বাস দৃঢ় করা ও নবীদের দাওয়াত মেনে নেওয়া।'],
+['৫৬','আল-ওয়াকিয়াহ','৯৬ আয়াত','https://quran.com/56','কিয়ামত ঘটলে মানুষ তিন দলে ভাগ হবে: ডানহাতিরা, বামহাতিরা ও অগ্রবর্তীরা (আয়াত ৭-১০)। জান্নাতের নিয়ামত ও জাহান্নামের শাস্তির বিবরণ আছে। মানুষের সৃষ্টি, ফসল, পানি ও আগুনের মতো নিদর্শনের কথা মনে করিয়ে দেওয়া হয়েছে। মৃত্যুর সময় মানুষের অসহায়তা ও কুরআনের মহিমাও এসেছে।','মক্কি সূরা। এর ফজিলতের হাদিস মুহাদ্দিসদের মতে দুর্বল। শিক্ষা: অগ্রবর্তীদের মতো হওয়ার চেষ্টা ও আল্লাহর নিয়ামতের শোকর।'],
+['৬৭','আল-মুলক','৩০ আয়াত','https://quran.com/67','আল্লাহর সর্বময় কর্তৃত্বের সূরা। মৃত্যু ও জীবন সৃষ্টি করা হয়েছে পরীক্ষার জন্য, কে সবচেয়ে ভালো আমল করে (আয়াত ২)। সাত আসমান ও পাখির ওড়ার মতো নিদর্শন, জাহান্নামিদের আক্ষেপ এবং শেষে প্রশ্ন, পানি মাটির গভীরে চলে গেলে কে তা এনে দেবে (আয়াত ৩০)?','মক্কি সূরা। আবু হুরায়রা (রা.) বর্ণিত হাসান হাদিসে এটি পাঠকারীর জন্য সুপারিশ করার কথা আছে (এশার অংশে দেখুন)। শিক্ষা: জীবনকে পরীক্ষা মনে করা ও নিয়ামতের শোকর।'],
+['৮৫','আল-বুরুজ','২২ আয়াত','https://quran.com/85','আসহাবুল উখদুদ (গর্তওয়ালাদের) ঘটনা: ঈমান আনার কারণে একদল মুমিনকে আগুনের গর্তে ফেলা হয়েছিল। আল্লাহ বলেছেন, ঈমানদারদের জন্য জান্নাত, আর অত্যাচারীদের জন্য জাহান্নামের শাস্তি। সূরায় ফিরআউন ও সামুদের কথা আছে এবং আল্লাহর পাকড়াও যে কঠিন তা বলা হয়েছে।','মক্কি সূরা। সহিহ মুসলিমে সুহাইব (রা.) বর্ণিত হাদিসে (এক বালক ও বাদশার ঘটনা) এই গর্তওয়ালাদের বিবরণ এসেছে। রাসুল ﷺ যোহর ও আসরে এই সূরা পড়তেন (হাসান সহিহ)। শিক্ষা: কষ্টেও ঈমানে অটল থাকা।']
+];
+function longView(){var h='<p class="empty">নিচের চারটি লম্বা সূরার আরবি পাঠ এ অ্যাপে নেই; সারমর্ম আছে, আর পড়ার লিংক quran.com-এ।</p>';QL.forEach(function(s){h+='<details id="sr-'+s[0]+'" style="border-top:1px solid var(--line);padding:8px 0"><summary style="cursor:pointer;font-weight:600">'+s[0]+'. '+s[1]+' ('+s[2]+')</summary><p style="margin:10px 0 4px"><b>সারমর্ম:</b> '+s[4]+'</p><p style="margin:4px 0"><b>প্রেক্ষাপট ও শিক্ষা:</b> '+s[5]+'</p><p style="margin:8px 0"><a style="color:var(--dt)" href="'+s[3]+'" target="_blank" rel="noopener">পুরো সূরা quran.com-এ পড়ুন</a></p></details>'});return h}
+var HM={today:"home",d:"dunia",a:"akhirat"};
+function fromHash(){var h=location.hash.slice(1),k;for(k in HM)if(HM[k]===h)return k;return "today"}
+function go(t){if(tab===t){render();window.scrollTo(0,0);return}location.hash=HM[t]}
+window.addEventListener("hashchange",function(){tab=fromHash();render();if(!os)window.scrollTo(0,0)});
+function ptimes(y,m,d,lat,lon,tz){
+  var R=Math.PI/180;
+  function sn(x){return Math.sin(x*R)}function cs(x){return Math.cos(x*R)}function tn(x){return Math.tan(x*R)}
+  function asn(x){return Math.asin(x)/R}function acs(x){return Math.acos(x)/R}function atn2(a,b){return Math.atan2(a,b)/R}function acot(x){return Math.atan(1/x)/R}
+  function fa(a){return ((a%360)+360)%360}function fh(h){return ((h%24)+24)%24}
+  function jul(Y,M,D){if(M<=2){Y-=1;M+=12}var A=Math.floor(Y/100),B=2-A+Math.floor(A/4);return Math.floor(365.25*(Y+4716))+Math.floor(30.6001*(M+1))+D+B-1524.5}
+  var jd=jul(y,m,d)-lon/(15*24);
+  function sp(j){var D=j-2451545,g=fa(357.529+0.98560028*D),q=fa(280.459+0.98564736*D),L=fa(q+1.915*sn(g)+0.020*sn(2*g)),e=23.439-0.00000036*D,RA=fh(atn2(cs(e)*sn(L),cs(L))/15);return{decl:asn(sn(e)*sn(L)),eqt:q/15-RA}}
+  function mid(t){return fh(12-sp(jd+t).eqt)}
+  function sat(angle,t,ccw){var dc=sp(jd+t).decl,v=acs((-sn(angle)-sn(dc)*sn(lat))/(cs(dc)*cs(lat)))/15;return mid(t)+(ccw?-v:v)}
+  function asr(f,t){var dc=sp(jd+t).decl;return sat(-acot(f+tn(Math.abs(lat-dc))),t)}
+  var off=tz-lon/15;
+  return {fajr:sat(18,5/24,1)+off,dhuhr:mid(12/24)+off+1/60,asr:asr(2,13/24)+off,maghrib:sat(0.833,18/24)+off,isha:sat(18,18/24)+off};
+}
+function bn(x){return String(x).replace(/[0-9]/g,function(d){return "০১২৩৪৫৬৭৮৯".charAt(d)})}
+function t12(h){h=((h%24)+24)%24;var H=Math.floor(h),M=Math.round((h-H)*60);if(M===60){H=(H+1)%24;M=0}return bn(H%12||12)+":"+bn(M<10?"0"+M:M)+" "+(H>=12?"PM":"AM")}
+function loc(){return S.loc||{lat:23.02,lon:91.4,name:"মহীপাল, বাংলাদেশ"}}
+function qibla(l){var R=Math.PI/180,a=l.lat*R,o=l.lon*R,k1=21.4225*R,k2=39.8262*R,dl=k2-o,th=Math.atan2(Math.sin(dl)*Math.cos(k1),Math.cos(a)*Math.sin(k1)-Math.sin(a)*Math.cos(k1)*Math.cos(dl))/R;return Math.round(((th%360)+360)%360)}
+function dayTimes(dt){var l=loc(),t=ptimes(dt.getFullYear(),dt.getMonth()+1,dt.getDate(),l.lat,l.lon,-dt.getTimezoneOffset()/60);t.maghrib+=1/60;return t}
+var PN=["ফজর","যোহর","আসর","মাগরিব","এশা"],PKEY=["fajr","dhuhr","asr","maghrib","isha"];
+function prTask(i){var r="";S.tasks.forEach(function(t){if(t.t===PN[i])r=t.id});return r}
+function prDone(T,i){var id=prTask(i);return !!(isDone(T,"pr"+i)||(id&&isDone(T,id)))}
+function ptCard(){var now=new Date(),T=today(),t=dayTimes(now),nowH=now.getHours()+now.getMinutes()/60+now.getSeconds()/3600,i,nx=-1,nh=0,l=loc();
+  for(i=0;i<5;i++){if(t[PKEY[i]]>nowH){nx=i;nh=t[PKEY[i]];break}}
+  if(nx<0){nx=0;nh=dayTimes(new Date(now.getTime()+86400000)).fajr+24}
+  var diff=Math.max(0,Math.round((nh-nowH)*60)),hh=Math.floor(diff/60),mm=diff%60;
+  var h='<section><div style="display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap"><b>'+l.name+'</b><span class="tag a">কিবলা: উত্তর থেকে '+bn(qibla(l))+'°</span></div>';
+  h+='<div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:10px"><div><div style="font-size:32px;font-weight:700;line-height:1.2">'+PN[nx]+'</div><div class="empty" style="margin:0">পরবর্তী ওয়াক্ত</div></div><div style="font-size:32px;font-weight:700;color:var(--at)">'+t12(nh)+'</div></div>';
+  h+='<p style="margin:6px 0 10px;font-weight:600">'+(hh?bn(hh)+' ঘণ্টা ':'')+bn(mm)+' মিনিট বাকি</p>';
+  h+='<div style="display:flex;justify-content:space-between;gap:8px;border:2px solid var(--line);border-radius:12px;padding:10px"><div><div class="empty" style="margin:0">আজকের ইফতার</div><b>'+t12(t.maghrib)+'</b></div><div style="text-align:right"><div class="empty" style="margin:0">সাহরি শেষ</div><b>'+t12(t.fajr)+'</b></div></div>';
+  h+='<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:10px">';
+  for(i=0;i<5;i++){var dn=prDone(T,i);h+='<button data-act="pr" data-i="'+i+'" style="border:2px solid var(--a);background:'+(dn?'var(--a)':'#fff')+';color:'+(dn?'#fff':'var(--ink)')+';border-radius:12px;padding:8px 2px;font:inherit;font-size:16px;cursor:pointer;line-height:1.35"><div style="font-weight:700">'+PN[i]+'</div><div style="font-size:13px">'+t12(t[PKEY[i]]).replace(" ","<br>")+'</div><div style="font-size:22px">'+(dn?'✓':'○')+'</div></button>'}
+  h+='</div><div class="add"><button class="btn" data-act="geo" style="font-size:16px">আমার লোকেশন নিন</button></div></section>';
+  return h}
 function vpText(k,i){var t,ar,bn,ex,src;
   if(k==="q"){var s=Q[i];t='সূরা '+s[1]+' ('+s[0]+')';ar=s[3].join(' ');bn=s[4].join(' ');ex=s[5]+' '+QT[i];src='কুরআন'}
   else{var x=H[i];t=x[0];ar=x[1];bn=x[2];ex=x[4];src=x[3]}
   return 'আমি YouTube Shorts ও Facebook Reels-এর জন্য একটি ইসলামিক ভিডিও (৬০ থেকে ৯০ সেকেন্ড, বাংলায়) বানাতে চাই। বিষয়: '+t+' ('+src+').\n\nআরবি: '+ar+'\n\nবাংলা অনুবাদ: '+bn+'\n\nব্যাখ্যা ও প্রেক্ষাপট: '+ex+'\n\nনির্দেশনা: (১) প্রথম ৩ সেকেন্ডে আকর্ষণীয় হুক। (২) আরবি পাঠ ও বাংলা অনুবাদ পর্দায় লেখা থাকবে। (৩) সহজ বাংলায় ব্যাখ্যা। (৪) শেষে একটি করণীয় ও দোয়া। (৫) নবী-রাসুল ও সাহাবীদের চেহারা বা ছবি দেখানো যাবে না; প্রকৃতি, মসজিদ, লেখা ও অ্যানিমেশন ব্যবহার করো। (৬) আরবি ও অনুবাদ উপরের মতোই হুবহু রাখো, নিজে বদলাবে না। আমাকে দাও: ভয়েসওভার স্ক্রিপ্ট, দৃশ্যের তালিকা, ক্যাপশন ও হ্যাশট্যাগ।'}
 function vpBtn(k,i){return '<button class="btn a" style="margin-top:10px" data-act="vp" data-k="'+k+'" data-i="'+i+'">ভিডিওর প্রম্পট দেখান ও কপি করুন</button><textarea id="vp-'+k+i+'" style="display:none;margin-top:8px;min-height:160px" aria-label="ভিডিওর প্রম্পট"></textarea>'}
 function hadithView(){var h='<section><h2>আবু হুরায়রা (রা.) বর্ণিত সহিহ হাদিস</h2><p class="empty">বুখারি ও মুসলিম থেকে। হাদিসের নম্বর সংস্করণভেদে সামান্য আলাদা হতে পারে।</p>';
-  H.forEach(function(x,i){h+='<details style="border-top:1px solid var(--line);padding:8px 0"><summary style="cursor:pointer;font-weight:600">'+(i+1)+'. '+x[0]+'</summary><p style="margin:10px 0 2px;font-size:22px;line-height:2;direction:rtl;text-align:right;font-family:serif">'+x[1]+'</p><p style="margin:0;color:var(--mute)">'+x[2]+'</p><p style="margin:8px 0 2px;font-size:13px;color:var(--mute)">সূত্র: '+x[3]+'</p><p style="margin:6px 0"><b>ব্যাখ্যা:</b> '+x[4]+'</p>'+vpBtn("h",i)+'</details>'});
+  H.forEach(function(x,i){h+='<details style="border-top:1px solid var(--line);padding:8px 0"><summary style="cursor:pointer;font-weight:600">'+(i+1)+'. '+x[0]+'</summary><p style="margin:10px 0 2px;font-size:27px;line-height:2;direction:rtl;text-align:right;font-family:serif">'+x[1]+'</p><p style="margin:0;color:var(--mute)">'+x[2]+'</p><p style="margin:8px 0 2px;font-size:15px;color:var(--mute)">সূত্র: '+x[3]+'</p><p style="margin:6px 0"><b>ব্যাখ্যা:</b> '+x[4]+'</p>'+vpBtn("h",i)+'</details>'});
   return h+'</section>'}
 function subView(){return '<div class="add" style="margin:12px 0 0"><button class="btn'+(sub==="q"?" a":"")+'" style="flex:1" data-act="sub" data-v="q">কুরআন</button><button class="btn'+(sub==="h"?" a":"")+'" style="flex:1" data-act="sub" data-v="h">হাদিস</button></div>'+(sub==="q"?quranView():hadithView())}
 function viewA(){return prayerView()+viewA0()}
@@ -370,11 +416,12 @@ function render(){
   var a=document.getElementById("app");
   a.innerHTML=tab==="today"?viewToday():tab==="d"?viewD():viewA();
   document.querySelectorAll("nav button").forEach(function(b){b.classList.toggle("on",b.dataset.t===tab)});
+  if(os){var e2=document.getElementById("sr-"+os);if(e2){e2.open=true;e2.scrollIntoView()}os=null}
 }
 function val(i){var e=document.getElementById(i);return e?e.value.trim():""}
 document.addEventListener("click",function(e){
   var b=e.target.closest("[data-act],nav button");if(!b)return;
-  if(b.dataset.t){tab=b.dataset.t;render();window.scrollTo(0,0);return}
+  if(b.dataset.t){go(b.dataset.t);return}
   var a=b.dataset.act,T=today();
   if(a==="tog"){S.done[T]=S.done[T]||{};S.done[T][b.dataset.id]=b.checked;if(!b.checked)delete S.done[T][b.dataset.id];save();render()}
   else if(a==="deltask"){S.tasks=S.tasks.filter(function(t){return t.id!==b.dataset.id});save();render()}
@@ -389,6 +436,9 @@ document.addEventListener("click",function(e){
   else if(a==="sub"){sub=b.dataset.v;render()}
   else if(a==="rd"){S.rd=S.rd||{};S.rd[b.dataset.n]=true;save();render()}
   else if(a==="rdc"){S.rd=S.rd||{};if(b.checked)S.rd[b.dataset.n]=true;else delete S.rd[b.dataset.n];save();render()}
+  else if(a==="geo"){if(!navigator.geolocation)return;navigator.geolocation.getCurrentPosition(function(q){S.loc={lat:q.coords.latitude,lon:q.coords.longitude,name:"আপনার বর্তমান লোকেশন"};save();render()},function(){})}
+  else if(a==="pr"){var pi=+b.dataset.i,pid=prTask(pi),nv=!prDone(T,pi);S.done[T]=S.done[T]||{};if(nv){S.done[T]["pr"+pi]=true;if(pid)S.done[T][pid]=true}else{delete S.done[T]["pr"+pi];if(pid)delete S.done[T][pid]}save();render()}
+  else if(a==="gosr"){os=b.dataset.n;sub="q";go("a")}
   else if(a==="rec2"){S.done[T]=S.done[T]||{};if(b.checked)S.done[T]["r_"+b.dataset.k]=true;else delete S.done[T]["r_"+b.dataset.k];save()}
   else if(a==="rec"){S.done[T]=S.done[T]||{};if(b.checked)S.done[T]["rec"+b.dataset.i]=true;else delete S.done[T]["rec"+b.dataset.i];save()}
   else if(a==="vp"){var tx=document.getElementById("vp-"+b.dataset.k+b.dataset.i);tx.value=vpText(b.dataset.k,+b.dataset.i);tx.style.display="block";tx.select();try{navigator.clipboard.writeText(tx.value)}catch(x){}}
@@ -408,7 +458,7 @@ document.addEventListener("change",function(e){
     else{S.goals.forEach(function(g){if(g.id===b.dataset.id)g.done=b.checked});save();render()}
   }
 });
-render();
+tab=fromHash();render();
 setInterval(function(){if(tab==="today"&&!document.activeElement.matches("input,textarea,select"))render()},60000);
 })();
 </script>
