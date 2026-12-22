@@ -352,7 +352,7 @@ var QL=[
 ['৬৭','আল-মুলক','৩০ আয়াত','https://quran.com/67','আল্লাহর সর্বময় কর্তৃত্বের সূরা। মৃত্যু ও জীবন সৃষ্টি করা হয়েছে পরীক্ষার জন্য, কে সবচেয়ে ভালো আমল করে (আয়াত ২)। সাত আসমান ও পাখির ওড়ার মতো নিদর্শন, জাহান্নামিদের আক্ষেপ এবং শেষে প্রশ্ন, পানি মাটির গভীরে চলে গেলে কে তা এনে দেবে (আয়াত ৩০)?','মক্কি সূরা। আবু হুরায়রা (রা.) বর্ণিত হাসান হাদিসে এটি পাঠকারীর জন্য সুপারিশ করার কথা আছে (এশার অংশে দেখুন)। শিক্ষা: জীবনকে পরীক্ষা মনে করা ও নিয়ামতের শোকর।'],
 ['৮৫','আল-বুরুজ','২২ আয়াত','https://quran.com/85','আসহাবুল উখদুদ (গর্তওয়ালাদের) ঘটনা: ঈমান আনার কারণে একদল মুমিনকে আগুনের গর্তে ফেলা হয়েছিল। আল্লাহ বলেছেন, ঈমানদারদের জন্য জান্নাত, আর অত্যাচারীদের জন্য জাহান্নামের শাস্তি। সূরায় ফিরআউন ও সামুদের কথা আছে এবং আল্লাহর পাকড়াও যে কঠিন তা বলা হয়েছে।','মক্কি সূরা। সহিহ মুসলিমে সুহাইব (রা.) বর্ণিত হাদিসে (এক বালক ও বাদশার ঘটনা) এই গর্তওয়ালাদের বিবরণ এসেছে। রাসুল ﷺ যোহর ও আসরে এই সূরা পড়তেন (হাসান সহিহ)। শিক্ষা: কষ্টেও ঈমানে অটল থাকা।']
 ];
-function longView(){var h='<p class="empty">নিচের চারটি লম্বা সূরার আরবি পাঠ এ অ্যাপে নেই; সারমর্ম আছে, আর পড়ার লিংক quran.com-এ।</p>';QL.forEach(function(s){h+='<details id="sr-'+s[0]+'" style="border-top:1px solid var(--line);padding:8px 0"><summary style="cursor:pointer;font-weight:600">'+s[0]+'. '+s[1]+' ('+s[2]+')</summary><p style="margin:10px 0 4px"><b>সারমর্ম:</b> '+s[4]+'</p><p style="margin:4px 0"><b>প্রেক্ষাপট ও শিক্ষা:</b> '+s[5]+'</p><p style="margin:8px 0"><a style="color:var(--dt)" href="'+s[3]+'" target="_blank" rel="noopener">পুরো সূরা quran.com-এ পড়ুন</a></p></details>'});return h}
+function longView(){var h='<p class="empty">নিচের তিনটি লম্বা সূরার আরবি পাঠ এ অ্যাপে নেই; সারমর্ম আছে, আর পড়ার লিংক quran.com-এ।</p>';QL.forEach(function(s){h+='<details id="sr-'+s[0]+'" style="border-top:1px solid var(--line);padding:8px 0"><summary style="cursor:pointer;font-weight:600">'+s[0]+'. '+s[1]+' ('+s[2]+')</summary><p style="margin:10px 0 4px"><b>সারমর্ম:</b> '+s[4]+'</p><p style="margin:4px 0"><b>প্রেক্ষাপট ও শিক্ষা:</b> '+s[5]+'</p><p style="margin:8px 0"><a style="color:var(--dt)" href="'+s[3]+'" target="_blank" rel="noopener">পুরো সূরা quran.com-এ পড়ুন</a></p></details>'});return h}
 var HM={today:"home",d:"dunia",a:"akhirat"};
 function fromHash(){var h=location.hash.slice(1),k;for(k in HM)if(HM[k]===h)return k;return "today"}
 function go(t){if(tab===t){render();window.scrollTo(0,0);return}location.hash=HM[t]}
@@ -391,6 +391,40 @@ function ptCard(){var now=new Date(),T=today(),t=dayTimes(now),nowH=now.getHours
   for(i=0;i<5;i++){var dn=prDone(T,i);h+='<button data-act="pr" data-i="'+i+'" style="border:2px solid var(--a);background:'+(dn?'var(--a)':'#fff')+';color:'+(dn?'#fff':'var(--ink)')+';border-radius:12px;padding:8px 2px;font:inherit;font-size:16px;cursor:pointer;line-height:1.35"><div style="font-weight:700">'+PN[i]+'</div><div style="font-size:13px">'+t12(t[PKEY[i]]).replace(" ","<br>")+'</div><div style="font-size:22px">'+(dn?'✓':'○')+'</div></button>'}
   h+='</div><div class="add"><button class="btn" data-act="geo" style="font-size:16px">আমার লোকেশন নিন</button></div></section>';
   return h}
+
+Q=[
+['৮৫','আল-বুরুজ','Al-Buruj',['وَالسَّمَاءِ ذَاتِ الْبُرُوجِ','وَالْيَوْمِ الْمَوْعُودِ','وَشَاهِدٍ وَمَشْهُودٍ','قُتِلَ أَصْحَابُ الْأُخْدُودِ','النَّارِ ذَاتِ الْوَقُودِ','إِذْ هُمْ عَلَيْهَا قُعُودٌ','وَهُمْ عَلَىٰ مَا يَفْعَلُونَ بِالْمُؤْمِنِينَ شُهُودٌ','وَمَا نَقَمُوا مِنْهُمْ إِلَّا أَن يُؤْمِنُوا بِاللَّهِ الْعَزِيزِ الْحَمِيدِ','الَّذِي لَهُ مُلْكُ السَّمَاوَاتِ وَالْأَرْضِ ۚ وَاللَّهُ عَلَىٰ كُلِّ شَيْءٍ شَهِيدٌ','إِنَّ الَّذِينَ فَتَنُوا الْمُؤْمِنِينَ وَالْمُؤْمِنَاتِ ثُمَّ لَمْ يَتُوبُوا فَلَهُمْ عَذَابُ جَهَنَّمَ وَلَهُمْ عَذَابُ الْحَرِيقِ','إِنَّ الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ لَهُمْ جَنَّاتٌ تَجْرِي مِن تَحْتِهَا الْأَنْهَارُ ۚ ذَٰلِكَ الْفَوْزُ الْكَبِيرُ','إِنَّ بَطْشَ رَبِّكَ لَشَدِيدٌ','إِنَّهُ هُوَ يُبْدِئُ وَيُعِيدُ','وَهُوَ الْغَفُورُ الْوَدُودُ','ذُو الْعَرْشِ الْمَجِيدُ','فَعَّالٌ لِّمَا يُرِيدُ','هَلْ أَتَاكَ حَدِيثُ الْجُنُودِ','فِرْعَوْنَ وَثَمُودَ','بَلِ الَّذِينَ كَفَرُوا فِي تَكْذِيبٍ','وَاللَّهُ مِن وَرَائِهِم مُّحِيطٌ','بَلْ هُوَ قُرْآنٌ مَّجِيدٌ','فِي لَوْحٍ مَّحْفُوظٍ'],['বুরুজবিশিষ্ট আসমানের শপথ,','এবং প্রতিশ্রুত দিনের শপথ,','এবং সাক্ষ্যদাতার ও যার সাক্ষ্য দেওয়া হয় তার শপথ।','ধ্বংস হয়েছে গর্তওয়ালারা,','ইন্ধনপূর্ণ আগুনের (গর্ত),','যখন তারা তার পাশে বসে ছিল,','এবং মুমিনদের সাথে যা করছিল তা তারা প্রত্যক্ষ করছিল।','তারা তাদের ওপর ক্ষুব্ধ ছিল কেবল এ কারণে যে, তারা পরাক্রমশালী, প্রশংসিত আল্লাহর ওপর ঈমান এনেছিল।','যাঁর আসমান ও জমিনের কর্তৃত্ব; আর আল্লাহ সবকিছুর সাক্ষী।','নিশ্চয়ই যারা মুমিন নারী-পুরুষদের নির্যাতন করেছে, তারপর তাওবা করেনি, তাদের জন্য জাহান্নামের শাস্তি ও দহনের শাস্তি আছে।','নিশ্চয়ই যারা ঈমান এনেছে ও সৎকাজ করেছে, তাদের জন্য আছে জান্নাত, যার নিচ দিয়ে নহর বয়ে চলে; এটাই মহাসাফল্য।','নিশ্চয়ই তোমার রবের পাকড়াও অতি কঠিন।','তিনিই প্রথমবার সৃষ্টি করেন এবং পুনরায় সৃষ্টি করবেন।','তিনি ক্ষমাশীল, প্রেমময়।','আরশের অধিপতি, মহিমান্বিত।','তিনি যা ইচ্ছা করেন তা-ই করেন।','তোমার কাছে কি সেনাবাহিনীর খবর পৌঁছেছে?','ফিরআউন ও সামুদের?','বরং কাফিররা মিথ্যা প্রত্যাখ্যানে লিপ্ত।','আর আল্লাহ তাদের পেছন থেকে (সবকিছু) পরিবেষ্টন করে আছেন।','বরং এটি মহিমান্বিত কুরআন,','সংরক্ষিত ফলকে (লাওহে মাহফুজে)।'],'আসহাবুল উখদুদ (গর্তওয়ালাদের) ঘটনা: ঈমান আনার কারণে একদল মুমিনকে আগুনের গর্তে ফেলা হয়েছিল। আল্লাহ বলেছেন, ঈমানদারদের জন্য জান্নাত, আর অত্যাচারীদের জন্য জাহান্নামের শাস্তি। সূরায় ফিরআউন ও সামুদের কথা আছে এবং আল্লাহর পাকড়াও যে কঠিন তা বলা হয়েছে।']
+].concat(Q);
+QT=['মক্কি সূরা। সহিহ মুসলিমে সুহাইব (রা.) বর্ণিত হাদিসে (এক বালক ও বাদশার ঘটনা) এই গর্তওয়ালাদের বিবরণ এসেছে। রাসুল ﷺ যোহর ও আসরে এই সূরা পড়তেন (হাসান সহিহ)। শিক্ষা: কষ্টেও ঈমানে অটল থাকা।'].concat(QT);
+QL=QL.filter(function(s){return s[0]!=='৮৫'});
+var PT=[
+['ইয়াসিনের ফজিলত (দুর্বল হাদিস)','সকালে ইয়াসিন (দুর্বল বর্ণনা)','ফজরের সুন্নাতের কিরাত','সকালের দোয়া','ইলম, রিজিক ও আমলের দোয়া','সকাল-সন্ধ্যার তিন কুল'],
+['যোহর-আসরের সুন্নাহ কিরাত','যোহরের সুন্নাত রাকাতের ফজিলত'],
+['ফজর ও আসরের ফজিলত','আসর ছুটে যাওয়ার সতর্কতা'],
+['ওয়াকিয়ার ফজিলত (দুর্বল)','মাগরিবের সুন্নাহ কিরাত','সাইয়্যিদুল ইস্তিগফার'],
+['সূরা মুলকের সুপারিশ','ঘুমের আগে সাজদা ও মুলক','এশার সুন্নাহ কিরাত','ঘুমের আগে আয়াতুল কুরসি','ঘুমের দোয়া']];
+var PST=['ফরজ নামাজের পরের দোয়া','তাসবিহের হাদিস (৩৩-৩৩-৩৪)','আয়াতুল কুরসির ফজিলত','আয়াতুল কুরসি'];
+var MSN='মাসআলা: রাকাত সংখ্যা';
+var MS=[
+['মাসআলা','«رَكْعَتَا الْفَجْرِ خَيْرٌ مِنَ الدُّنْيَا وَمَا فِيهَا»','ফজরের দুই রাকাত (সুন্নাত) দুনিয়া ও তার মধ্যকার সবকিছুর চেয়ে উত্তম। হানাফি মতে ফজরে ২ রাকাত সুন্নাত মুয়াক্কাদা (ফরজের আগে) ও ২ রাকাত ফরজ।','সহিহ মুসলিম ৭২৫ (আয়েশা রা.); সংখ্যা হানাফি ফিকহ অনুযায়ী','হাদিস সহিহ',0],
+['মাসআলা','«مَنْ صَلَّى اثْنَتَيْ عَشْرَةَ رَكْعَةً فِي يَوْمٍ وَلَيْلَةٍ بُنِيَ لَهُ بَيْتٌ فِي الْجَنَّةِ»','যে দিন-রাতে ১২ রাকাত (সুন্নাত) নামাজ পড়ে, তার জন্য জান্নাতে একটি ঘর বানানো হয়। হানাফি মতে যোহরে ফরজ ৪ রাকাত; আগে ৪ সুন্নাত মুয়াক্কাদা, পরে ২ সুন্নাত মুয়াক্কাদা ও ২ নফল। শুক্রবার যোহরের বদলে জুমা হয়।','সহিহ মুসলিম ৭২৮ (উম্মে হাবিবা রা.); সংখ্যা হানাফি ফিকহ অনুযায়ী','হাদিস সহিহ',0],
+['মাসআলা','','আসরে ফরজ ৪ রাকাত। এর আগে ৪ রাকাত সুন্নাত গাইরে মুয়াক্কাদা (ঐচ্ছিক)। আসরের পর সূর্যাস্ত পর্যন্ত নতুন করে নফল নামাজ শুরু না করাই নিয়ম।','হানাফি ফিকহের প্রচলিত বিবরণ; আলেমের সাথে নিশ্চিত হয়ে নিন','ফিকহি মাসআলা',1],
+['মাসআলা','','মাগরিবে ফরজ ৩ রাকাত, পরে ২ রাকাত সুন্নাত মুয়াক্কাদা ও ২ রাকাত নফল। মাগরিবের নামাজ তাড়াতাড়ি পড়া মুস্তাহাব।','হানাফি ফিকহের প্রচলিত বিবরণ; আলেমের সাথে নিশ্চিত হয়ে নিন','ফিকহি মাসআলা',1],
+['মাসআলা','','এশায় ফরজ ৪ রাকাত। আগে ৪ রাকাত সুন্নাত গাইরে মুয়াক্কাদা (ঐচ্ছিক); পরে ২ রাকাত সুন্নাত মুয়াক্কাদা, ২ রাকাত নফল ও ৩ রাকাত বিতর (হানাফি মতে ওয়াজিব)।','হানাফি ফিকহের প্রচলিত বিবরণ; আলেমের সাথে নিশ্চিত হয়ে নিন','ফিকহি মাসআলা',1]];
+function itemHtml(x,k,ttl){var dn=isDone(today(),'r_'+k);
+  return '<details id="it-'+k+'" style="border:2px solid var(--a);border-radius:12px;margin:10px 0"><summary style="padding:10px 12px;font-weight:700;cursor:pointer">'+(dn?'✓ ':'')+(ttl||x[0])+' <span class="tag'+(x[5]?' late':' a')+'">'+x[4]+'</span></summary><div style="padding:0 12px 12px">'+(x[1]?'<p style="margin:8px 0 2px;font-size:26px;line-height:2;direction:rtl;text-align:right;font-family:serif">'+x[1]+'</p>':'')+'<p style="margin:6px 0 0;color:var(--mute)">'+x[2]+'</p><p style="margin:4px 0 0;font-size:15px;color:var(--mute)">সূত্র: '+x[3]+'</p><label style="display:flex;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" data-act="rec2" data-k="'+k+'"'+(dn?' checked':'')+'>আজ পড়া হয়েছে</label></div></details>'}
+function prItemKeys(i){var k=[],j;for(j=0;j<P[i].items.length;j++)k.push('r_p'+i+'_'+j);k.push('r_p'+i+'_m');return k}
+function prAll(T,i){var ok=isDone(T,'rec'+i);prItemKeys(i).forEach(function(k){if(!isDone(T,k))ok=false});return ok}
+function prSync(T,i){if(prAll(T,i)){var id=prTask(i);S.done[T]['pr'+i]=true;if(id)S.done[T][id]=true}}
+function prayerView(){var T=today(),h='<section><h2>পাঁচ ওয়াক্ত নামাজ ও তিলাওয়াত</h2><p class="empty">ওয়াক্তের নামে চাপলে খুলবে। প্রতিটি আমলের ফ্রেমে চাপলে পাঠ দেখা যাবে। সব আমলে “আজ পড়া হয়েছে” টিক দিলে ওই ওয়াক্তের টিক আজকের ইবাদতে নিজে থেকে পড়বে। সবুজ ট্যাগ মানে বিশ্বস্ত সূত্র, লাল ট্যাগ মানে দুর্বল বা মতভেদপূর্ণ।</p>';
+  h+='<details id="it-all" style="border:2px solid var(--a);border-radius:12px;margin:10px 0"><summary style="padding:10px 12px;font-weight:700;cursor:pointer">সব ফরজ নামাজের পরে</summary><div style="padding:0 10px 6px">'+PS.map(function(x,j){return itemHtml(x,'s'+j,PST[j])}).join('')+'</div></details>';
+  P.forEach(function(p,i){var ks=prItemKeys(i),n=0,tot=ks.length+1,dn=prDone(T,i);ks.forEach(function(k){if(isDone(T,k))n++});if(isDone(T,'rec'+i))n++;
+    h+='<details id="pr-'+i+'" style="border:2px solid var(--a);border-radius:12px;margin:10px 0"><summary style="padding:10px 12px;font-weight:700;cursor:pointer">'+(dn?'✓ ':'')+p.n+' — '+p.s+' <span class="tag a">'+bn(n)+'/'+bn(tot)+'</span></summary><div style="padding:0 10px 10px">';
+    h+='<details id="it-q'+i+'" style="border:2px solid var(--a);border-radius:12px;margin:10px 0"><summary style="padding:10px 12px;font-weight:700;cursor:pointer">'+(isDone(T,'rec'+i)?'✓ ':'')+'কুরআন তিলাওয়াত: '+p.s+'</summary><div style="padding:0 12px 12px"><p style="margin:8px 0">'+p.c+' · <a style="color:var(--dt)" href="'+p.u+'" target="_blank" rel="noopener">quran.com-এ পড়ুন</a></p><p class="empty">'+p.note+'</p><p style="margin:4px 0"><button class="btn a" data-act="gosr" data-n="'+PKN[i]+'">অ্যাপে এই সূরা খুলুন</button></p><label style="display:flex;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" data-act="rec" data-i="'+i+'"'+(isDone(T,'rec'+i)?' checked':'')+'>আজ তিলাওয়াত হয়েছে</label></div></details>';
+    h+=p.items.map(function(x,j){return itemHtml(x,'p'+i+'_'+j,PT[i][j])}).join('');
+    h+=itemHtml(MS[i],'p'+i+'_m',MSN);
+    h+='<label style="display:flex;gap:8px;align-items:center;margin:12px 0 4px;font-weight:700"><input type="checkbox" data-act="pr" data-i="'+i+'"'+(dn?' checked':'')+'>এই ওয়াক্তের সব আমল শেষ</label></div></details>'});
+  return h+'</section>'}
 function vpText(k,i){var t,ar,bn,ex,src;
   if(k==="q"){var s=Q[i];t='সূরা '+s[1]+' ('+s[0]+')';ar=s[3].join(' ');bn=s[4].join(' ');ex=s[5]+' '+QT[i];src='কুরআন'}
   else{var x=H[i];t=x[0];ar=x[1];bn=x[2];ex=x[4];src=x[3]}
@@ -414,7 +448,9 @@ function render(){
   var d=new Date();
   document.getElementById("date").textContent=d.toLocaleDateString("bn-BD",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
   var a=document.getElementById("app");
+  var op=[];document.querySelectorAll("details[open]").forEach(function(x){if(x.id)op.push(x.id)});
   a.innerHTML=tab==="today"?viewToday():tab==="d"?viewD():viewA();
+  op.forEach(function(id){var x=document.getElementById(id);if(x)x.open=true});
   document.querySelectorAll("nav button").forEach(function(b){b.classList.toggle("on",b.dataset.t===tab)});
   if(os){var e2=document.getElementById("sr-"+os);if(e2){e2.open=true;e2.scrollIntoView()}os=null}
 }
@@ -439,8 +475,8 @@ document.addEventListener("click",function(e){
   else if(a==="geo"){if(!navigator.geolocation)return;navigator.geolocation.getCurrentPosition(function(q){S.loc={lat:q.coords.latitude,lon:q.coords.longitude,name:"আপনার বর্তমান লোকেশন"};save();render()},function(){})}
   else if(a==="pr"){var pi=+b.dataset.i,pid=prTask(pi),nv=!prDone(T,pi);S.done[T]=S.done[T]||{};if(nv){S.done[T]["pr"+pi]=true;if(pid)S.done[T][pid]=true}else{delete S.done[T]["pr"+pi];if(pid)delete S.done[T][pid]}save();render()}
   else if(a==="gosr"){os=b.dataset.n;sub="q";go("a")}
-  else if(a==="rec2"){S.done[T]=S.done[T]||{};if(b.checked)S.done[T]["r_"+b.dataset.k]=true;else delete S.done[T]["r_"+b.dataset.k];save()}
-  else if(a==="rec"){S.done[T]=S.done[T]||{};if(b.checked)S.done[T]["rec"+b.dataset.i]=true;else delete S.done[T]["rec"+b.dataset.i];save()}
+  else if(a==="rec2"){S.done[T]=S.done[T]||{};if(b.checked)S.done[T]["r_"+b.dataset.k]=true;else delete S.done[T]["r_"+b.dataset.k];var mk=/^p(\d)_/.exec(b.dataset.k);if(mk&&b.checked)prSync(T,+mk[1]);save();render()}
+  else if(a==="rec"){S.done[T]=S.done[T]||{};if(b.checked)S.done[T]["rec"+b.dataset.i]=true;else delete S.done[T]["rec"+b.dataset.i];if(b.checked)prSync(T,+b.dataset.i);save();render()}
   else if(a==="vp"){var tx=document.getElementById("vp-"+b.dataset.k+b.dataset.i);tx.value=vpText(b.dataset.k,+b.dataset.i);tx.style.display="block";tx.select();try{navigator.clipboard.writeText(tx.value)}catch(x){}}
   else if(a==="dellog"){S.logs=S.logs.filter(function(l){return l.date!==b.dataset.date});if(el===b.dataset.date)el=null;save();render()}
   else if(a==="dellearn"){S.learn=S.learn.filter(function(l){return l.id!==b.dataset.id});save();render()}
