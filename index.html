@@ -479,6 +479,29 @@ Q=[
 ].concat(Q);
 QT=['মক্কি সূরা, ৩০ আয়াত। আবু হুরায়রা (রা.) বর্ণিত হাসান হাদিসে আছে, এটি পাঠকারীর জন্য সুপারিশ করতে থাকে যতক্ষণ না তাকে ক্ষমা করা হয়। জাবির (রা.) বর্ণিত সহিহ হাদিসে আছে, নবী ﷺ সূরা সাজদা ও সূরা মুলক না পড়ে ঘুমাতেন না। শিক্ষা: জীবনকে পরীক্ষা মনে করা ও আল্লাহর নিয়ামতের শোকর।'].concat(QT);
 QL=QL.filter(function(s){return s[0]!=='৬৭'});
+
+var PQ=[null,null,null,null,null];
+(function(){var map={'৩৬':0,'৮৫':1,'১০৩':2,'৫৬':3,'৬৭':4},nq=[],nt=[];
+  Q.forEach(function(q,i){if(map[q[0]]!==undefined){PQ[map[q[0]]]={n:q[0],name:q[1],ar:q[3],bn:q[4],sm:q[5],tf:QT[i]}}else{nq.push(q);nt.push(QT[i])}});
+  Q=nq;QT=nt;
+  QL.forEach(function(q){if(map[q[0]]!==undefined)PQ[map[q[0]]]={n:q[0],name:q[1],ar:null,bn:null,sm:q[4],tf:q[5]}});
+  QL=[];
+})();
+P[2].c='৩ আয়াত';
+function longView(){return ''}
+function surahBody(i){var q=PQ[i],h='';if(!q)return '';
+  if(q.ar){h+=q.ar.map(function(a,k){return '<p style="margin:12px 0 2px;font-size:27px;line-height:2;direction:rtl;text-align:right;font-family:serif">'+a+'</p><p style="margin:0;color:var(--mute)">'+bn(k+1)+'. '+q.bn[k]+'</p>'}).join('')}
+  else h+='<p class="empty"><b>এই সূরার পুরো আরবি পাঠ ও অনুবাদ এখনো অ্যাপে যোগ হয়নি, ক্রমে এখানেই যোগ হবে।</b> এর মধ্যে পড়ার জন্য উপরের quran.com লিংক ব্যবহার করুন।</p>';
+  return h+'<p style="margin:12px 0 4px"><b>সারমর্ম:</b> '+q.sm+'</p><p style="margin:4px 0"><b>প্রেক্ষাপট ও তাফসীর:</b> '+q.tf+'</p>'}
+function prayerView(){var T=today(),h='<section><h2>পাঁচ ওয়াক্ত নামাজ ও তিলাওয়াত</h2><p class="empty">ওয়াক্তের নামে চাপলে খুলবে। প্রতি ওয়াক্তের সূরা, হাদিস, দোয়া ও মাসআলা সব এই ওয়াক্তের ভেতরেই আছে। প্রতিটি ফ্রেমে চাপলে পাঠ দেখা যাবে। সব আমলে “আজ পড়া হয়েছে” টিক দিলে ওই ওয়াক্তের টিক আজকের ইবাদতে নিজে থেকে পড়বে। সবুজ ট্যাগ মানে বিশ্বস্ত সূত্র, লাল ট্যাগ মানে দুর্বল বা মতভেদপূর্ণ।</p>';
+  h+='<details id="it-all" style="border:2px solid var(--a);border-radius:12px;margin:10px 0"><summary style="padding:10px 12px;font-weight:700;cursor:pointer">সব ফরজ নামাজের পরে</summary><div style="padding:0 10px 6px">'+PS.map(function(x,j){return itemHtml(x,'s'+j,PST[j])}).join('')+'</div></details>';
+  P.forEach(function(p,i){var ks=prItemKeys(i),n=0,tot=ks.length+1,dn=prDone(T,i);ks.forEach(function(k){if(isDone(T,k))n++});if(isDone(T,'rec'+i))n++;
+    h+='<details id="pr-'+i+'" style="border:2px solid var(--a);border-radius:12px;margin:10px 0"><summary style="padding:10px 12px;font-weight:700;cursor:pointer">'+(dn?'✓ ':'')+p.n+' — '+p.s+' <span class="tag a">'+bn(n)+'/'+bn(tot)+'</span></summary><div style="padding:0 10px 10px">';
+    h+='<details id="it-q'+i+'" style="border:2px solid var(--a);border-radius:12px;margin:10px 0"><summary style="padding:10px 12px;font-weight:700;cursor:pointer">'+(isDone(T,'rec'+i)?'✓ ':'')+'কুরআন তিলাওয়াত: '+p.s+'</summary><div style="padding:0 12px 12px"><p style="margin:8px 0">'+p.c+' · <a style="color:var(--dt)" href="'+p.u+'" target="_blank" rel="noopener">quran.com-এ পড়ুন</a></p><p class="empty">'+p.note+'</p>'+surahBody(i)+'<label style="display:flex;gap:8px;align-items:center;margin-top:12px;font-weight:700"><input type="checkbox" data-act="rec" data-i="'+i+'"'+(isDone(T,'rec'+i)?' checked':'')+'>আজ তিলাওয়াত হয়েছে</label></div></details>';
+    h+=p.items.map(function(x,j){return itemHtml(x,'p'+i+'_'+j,PT[i][j])}).join('');
+    h+=itemHtml(MS[i],'p'+i+'_m',MSN);
+    h+='<label style="display:flex;gap:8px;align-items:center;margin:12px 0 4px;font-weight:700"><input type="checkbox" data-act="pr" data-i="'+i+'"'+(dn?' checked':'')+'>এই ওয়াক্তের সব আমল শেষ</label></div></details>'});
+  return h+'</section>'}
 function vpText(k,i){var t,ar,bn,ex,src;
   if(k==="q"){var s=Q[i];t='সূরা '+s[1]+' ('+s[0]+')';ar=s[3].join(' ');bn=s[4].join(' ');ex=s[5]+' '+QT[i];src='কুরআন'}
   else{var x=H[i];t=x[0];ar=x[1];bn=x[2];ex=x[4];src=x[3]}
