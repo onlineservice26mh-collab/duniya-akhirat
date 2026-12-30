@@ -389,7 +389,10 @@ function ptCard(){var now=new Date(),T=today(),t=dayTimes(now),nowH=now.getHours
   var h='<section><div style="display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap"><b>'+l.name+'</b><span class="tag a">কিবলা: উত্তর থেকে '+bn(qibla(l))+'°</span></div>';
   h+='<div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:10px"><div><div style="font-size:32px;font-weight:700;line-height:1.2">'+PN[nx]+'</div><div class="empty" style="margin:0">পরবর্তী ওয়াক্ত</div></div><div style="font-size:32px;font-weight:700;color:var(--at)">'+t12(nh)+'</div></div>';
   h+='<p style="margin:6px 0 10px;font-weight:600">'+(hh?bn(hh)+' ঘণ্টা ':'')+bn(mm)+' মিনিট বাকি</p>';
+  var ram=false;try{ram=+new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{month:'numeric'}).format(new Date()).replace(/\D.*/,'')===9}catch(e){}
+  if(!ram)h+='<details><summary>সাহরি ও ইফতারের সময়</summary>';
   h+='<div style="display:flex;justify-content:space-between;gap:8px;border:2px solid var(--line);border-radius:12px;padding:10px"><div><div class="empty" style="margin:0">আজকের ইফতার</div><b>'+t12(t.maghrib)+'</b></div><div style="text-align:right"><div class="empty" style="margin:0">সাহরি শেষ</div><b>'+t12(t.fajr)+'</b></div></div>';
+  if(!ram)h+='</details>';
   h+='<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:10px">';
   for(i=0;i<5;i++){var dn=prDone(T,i);h+='<button data-act="pr" data-i="'+i+'" style="border:2px solid var(--a);background:'+(dn?'var(--a)':'#fff')+';color:'+(dn?'#fff':'var(--ink)')+';border-radius:12px;padding:8px 2px;font:inherit;font-size:16px;cursor:pointer;line-height:1.35"><div style="font-weight:700">'+PN[i]+'</div><div style="font-size:13px">'+t12(t[PKEY[i]]).replace(" ","<br>")+'</div><div style="font-size:22px">'+(dn?'✓':'○')+'</div></button>'}
   h+='</div><div class="add"><button class="btn" data-act="geo" style="font-size:16px">আমার লোকেশন নিন</button></div></section>';
@@ -467,14 +470,37 @@ var JK=['ইস্তিগফার ও সালাম|أَسْتَغْفِر�
 RM2.push('ইমামের অনুসরণ|ইমামের আগে রুকু-সিজদা করা যাবে না।|বুখারি ৬৯১, মুসলিম ৪২৭','কথা বলা|নামাজের মধ্যে দুনিয়াবি কথা বলা নিষেধ।|মুসলিম ৫৩৭','কবরস্থান ও গোসলখানা|কবরস্থান ও গোসলখানায় নামাজ পড়া যাবে না।|আবু দাউদ ৪৯২','সুতরা|নামাজ পড়ার সময় সামনে সুতরা রাখা সুন্নাত।|আবু দাউদ ৬৯৫','ফরজ শুরু হলে|ইকামত হয়ে গেলে নতুন নফল শুরু করবেন না।|মুসলিম ৭১০');
 function rot(){var n=new Date(),d=Math.floor(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())/864e5);
 P.forEach(function(p,i){p.items=[];PT[i]=[];
-function add(k,t,line){var a=line.split('|');p.items.push([k,a[1],a[2],a[3],'সহিহ',0]);PT[i].push(k+': '+t)}
-for(var j=0;j<3;j++){var q=DU[(i*3+j)%DU.length];add('দোয়া',q.split('|')[0],q)}
-JK.forEach(function(q){add('জিকির',q.split('|')[0],q)});
-for(j=0;j<3;j++){var x=(d*15+i*3+j),h=RH[x%RH.length].split('|'),m=RM2[x%RM2.length].split('|');
-add('হাদিস',(j+1),'|'+h[0]+'|'+h[1]+'|'+h[2]);add('মাসআলা',m[0],'||'+m[1]+'|'+m[2])}})}
+function add(k,list){var c=function(n,sep){return list.map(function(a){return a[n]}).filter(Boolean).join(sep)};
+p.items.push([k,c(0,'\n'),c(1,'\n'),c(2,'; '),'সহিহ',0,list]);PT[i].push(k+' (৩টি)')}
+var du=[],hd=[],ms=[];
+for(var j=0;j<3;j++){du.push(DU[(i*3+j)%DU.length].split('|').slice(1));var x=d*15+i*3+j,m=RM2[x%RM2.length].split('|');hd.push(RH[x%RH.length].split('|'));ms.push(['',m[0]+': '+m[1],m[2]])}
+add('দোয়া',du);add('জিকির',JK.map(function(q){return q.split('|').slice(1)}));add('হাদিস',hd);add('মাসআলা',ms)})}
 rot();
+function viewToday(){var T=today(),hr=new Date().getHours(),th=hr>=4&&hr<8?'fajr':hr>=8&&hr<17?'day':hr<19?'eve':'night';
+function ring(type,name,c){var a=S.tasks.filter(function(t){return t.type===type}),n=a.filter(function(t){return isDone(T,t.id)}).length,v=a.length?Math.round(n/a.length*100):0;
+return '<div style="text-align:center"><div class="hring" style="background:conic-gradient('+c+' '+v+'%,var(--line) 0)"><span>'+v+'%</span></div><b>'+name+'</b><br><small>'+n+'/'+a.length+' কাজ</small></div>'}
+var streak=0,d=new Date();for(var k=0;k<400;k++){var x=S.done[ymd(d)]||{},all=[0,1,2,3,4].every(function(i){return x['pr'+i]||x[prTask(i)]});if(all)streak++;else if(k>0)break;d.setDate(d.getDate()-1)}
+var h=RH[Math.floor(Date.now()/864e5)%RH.length].split('|');
+var out='<section class="dh '+th+'"><p style="margin:0;text-align:center">দুনিয়ায় পরিশ্রম, আখেরাতের প্রস্তুতি</p></section>';
+out+='<section><h2>আজ দুনিয়া ও আখেরাত</h2><div style="display:flex;justify-content:space-around">'+ring('d','দুনিয়া','#d97706')+ring('a','আখেরাত','#0e7a4b')+'</div></section>';
+out+='<section class="dh '+th+'"><h2>আজকের হাদিস</h2><p style="direction:rtl;text-align:right;font-size:24px;line-height:1.9;margin:4px 0">'+h[0]+'</p><p style="margin:4px 0">'+h[1]+'</p><small>'+h[2]+'</small></section>';
+out+='<div class="pt-'+th+'">'+ptCard()+'</div>';
+out+='<section><h2>🔥 টানা '+streak.toLocaleString('bn-BD')+' দিন ৫ ওয়াক্ত</h2><div class="quick"><button type="button" data-h="tasbih">📿 তাসবিহ</button><button type="button" data-h="quran">📖 কুরআন</button><button type="button" data-h="qibla">🕋 কিবলা</button><button type="button" data-h="hisab">💰 হিসাব</button></div></section>';
+if(hr>=20||hr<3){var n={};try{n=JSON.parse(localStorage.getItem('nightNote')||'{}')}catch(e){}var key=ymd(new Date(Date.now()-(hr<3?864e5:0))),v=n[key]||['',''];
+out+='<section><h2>🌙 রাতের হিসাব</h2><p>আজ কী ভালো করলাম?</p><textarea data-n="0" data-d="'+key+'" style="width:100%">'+esc(v[0])+'</textarea><p>কাল কী ঠিক করব?</p><textarea data-n="1" data-d="'+key+'" style="width:100%">'+esc(v[1])+'</textarea><small>লিখলেই সেভ হয়।</small></section>'}
+return out+dailyView()+viewToday0()}
+document.addEventListener('input',function(e){var t=e.target;if(!t.dataset||t.dataset.n===undefined)return;try{var n=JSON.parse(localStorage.getItem('nightNote')||'{}');n[t.dataset.d]=n[t.dataset.d]||['',''];n[t.dataset.d][t.dataset.n]=t.value;localStorage.setItem('nightNote',JSON.stringify(n))}catch(x){}});
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-h]');if(!b)return;var w=b.dataset.h,nav=function(t){var x=document.querySelector('nav button[data-t="'+t+'"]');if(x)x.click()};
+if(w==='quran'){nav('a');var q=document.querySelector('[data-v="q"]');if(q)q.click()}
+if(w==='hisab')nav('d');
+if(w==='qibla'){var c=document.querySelector('[class^="pt-"]');if(c)c.scrollIntoView({behavior:'smooth'})}
+if(w==='tasbih'){var n=0,o=document.createElement('div');o.style.cssText='position:fixed;inset:0;z-index:10000;background:#063b29;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px';
+o.innerHTML='<button type="button" style="width:220px;height:220px;border-radius:50%;border:8px solid #6ee7b7;background:#0e7a4b;color:#fff;font-size:64px">0</button><button type="button">রিসেট</button><button type="button">← ফিরে যান</button>';
+var bs=o.querySelectorAll('button');bs[0].onclick=function(){bs[0].textContent=++n;if(navigator.vibrate)navigator.vibrate(n%33?20:300)};bs[1].onclick=function(){n=0;bs[0].textContent=0};bs[2].onclick=function(){o.remove()};
+bs[1].style.cssText=bs[2].style.cssText='font-size:18px;padding:10px 28px;border-radius:10px;border:0';document.body.appendChild(o)}});
+document.head.insertAdjacentHTML('beforeend','<style>.hring{width:110px;height:110px;border-radius:50%;display:grid;place-items:center;margin:0 auto 6px}.hring span{width:84px;height:84px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;font-size:22px;font-weight:700}.dh{color:#fff!important}.dh *{color:#fff!important}.fajr{background:linear-gradient(135deg,#4c3a7a,#c2664a)!important}.day{background:linear-gradient(135deg,#0e7a4b,#0f766e)!important}.eve{background:linear-gradient(135deg,#9a3412,#6b2158)!important}.night{background:linear-gradient(135deg,#0b1f45,#1e3a5f)!important}.pt-fajr>section{border-color:#7c5cbf!important}.pt-eve>section{border-color:#c2410c!important}.pt-night>section{border-color:#3b5b92!important}.quick{display:grid;grid-template-columns:1fr 1fr;gap:10px}.quick button{font-size:17px;padding:14px;border-radius:12px;border:2px solid #0e7a4b;background:transparent;color:inherit}</style>');
 function itemHtml(x,k,ttl){var dn=isDone(today(),'r_'+k);
-  return '<details id="it-'+k+'" style="border:2px solid var(--a);border-radius:12px;margin:10px 0"><summary style="padding:10px 12px;font-weight:700;cursor:pointer">'+(dn?'✓ ':'')+(ttl||x[0])+' <span class="tag'+(x[5]?' late':' a')+'">'+x[4]+'</span></summary><div style="padding:0 12px 12px">'+(x[1]?'<p style="margin:8px 0 2px;font-size:26px;line-height:2;direction:rtl;text-align:right;font-family:serif">'+x[1]+'</p>':'')+'<p style="margin:6px 0 0;color:var(--mute)">'+x[2]+'</p><p style="margin:4px 0 0;font-size:15px;color:var(--mute)">সূত্র: '+x[3]+'</p>'+cpRow(k,false)+'<label style="display:flex;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" data-act="rec2" data-k="'+k+'"'+(dn?' checked':'')+'>আজ পড়া হয়েছে</label></div></details>'}
+  return '<details id="it-'+k+'" style="border:2px solid var(--a);border-radius:12px;margin:10px 0"><summary style="padding:10px 12px;font-weight:700;cursor:pointer">'+(dn?'✓ ':'')+(ttl||x[0])+' <span class="tag'+(x[5]?' late':' a')+'">'+x[4]+'</span></summary><div style="padding:0 12px 12px">'+(x[6]||[[x[1],x[2],x[3]]]).map(function(a,n){return '<div style="'+(n?'border-top:1px solid var(--line);margin-top:10px;padding-top:6px':'')+'">'+(a[0]?'<p style="margin:8px 0 2px;font-size:26px;line-height:2;direction:rtl;text-align:right;font-family:serif">'+a[0]+'</p>':'')+'<p style="margin:6px 0 0;color:var(--mute)">'+(x[6]?(n+1)+'. ':'')+a[1]+'</p><p style="margin:4px 0 0;font-size:15px;color:var(--mute)">সূত্র: '+a[2]+'</p></div>'}).join('')+cpRow(k,false)+'<label style="display:flex;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" data-act="rec2" data-k="'+k+'"'+(dn?' checked':'')+'>আজ পড়া হয়েছে</label></div></details>'}
 function prItemKeys(i){rot();var k=[],j;for(j=0;j<P[i].items.length;j++)k.push('r_p'+i+'_'+j);return k}
 function prAll(T,i){var ok=isDone(T,'rec'+i);prItemKeys(i).forEach(function(k){if(!isDone(T,k))ok=false});return ok}
 function prSync(T,i){if(prAll(T,i)){var id=prTask(i);S.done[T]['pr'+i]=true;if(id)S.done[T][id]=true}}
