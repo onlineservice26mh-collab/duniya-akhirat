@@ -970,5 +970,49 @@ function add(){[].forEach.call(document.querySelectorAll('p[data-wb]:not([data-b
 var e=document.createElement('p');e.className='uc';e.style.fontWeight='600';e.textContent='উচ্চারণ: '+u;p.parentNode.insertBefore(e,p.nextSibling)})}
 new MutationObserver(add).observe(document.body,{childList:true,subtree:true});add()})();
 </script>
+<style>
+.wq>details[id^="pr-"]:not([open]){border:3px solid #c9a227!important;border-radius:90px 90px 18px 18px!important;outline:1px solid #c9a227;outline-offset:3px;box-shadow:0 6px 14px rgba(0,0,0,.25);padding:14px 6px 8px!important}
+.wq>details[id^="pr-"]:not([open])>summary{font-size:13px!important;font-weight:600;line-height:1.5}
+.wq>details[id^="pr-"]:not([open])>summary::before{animation:wf 3s ease-in-out infinite}
+@keyframes wf{50%{transform:translateY(-6px)}}
+.tx{display:block;margin-top:6px}.tx b{display:block;font:700 26px 'Amiri',serif;color:#f5d76e}
+.tx em{display:block;font-style:normal;background:#fffdf7;color:#14231c;border:2px solid #c9a227;border-radius:12px;padding:6px 4px;margin-top:6px;font-size:13px}
+details.pg>summary .tx{display:none}
+@media (prefers-reduced-motion:reduce){.wq>details>summary::before{animation:none!important}}
+</style>
+<script>
+(function(){var app=document.getElementById('app');
+var T={'0':['الفجر','২ সুন্নাত · ২ ফরজ'],'1':['الظهر','৪ সুন্নাত · ৪ ফরজ · ২ সুন্নাত'],'2':['العصر','৪ ফরজ'],'3':['المغرب','৩ ফরজ · ২ সুন্নাত'],'4':['العشاء','৪ ফরজ · ২ সুন্নাত · ৩ বিতর'],'j':['الجمعة','২ ফরজ (জামাতে)']};
+function add(){Object.keys(T).forEach(function(k){var d=document.getElementById('pr-'+k);if(!d)return;var m=d.querySelector(':scope>summary');if(m.querySelector('.tx'))return;var e=document.createElement('span');e.className='tx';var a=document.createElement('b');a.dir='rtl';a.textContent=T[k][0];var r=document.createElement('em');r.textContent=T[k][1];e.appendChild(a);e.appendChild(r);m.appendChild(e)})}
+new MutationObserver(add).observe(app,{childList:true,subtree:true});add()})();
+</script>
+<style>
+#nf{margin-top:6px;text-align:center}#nf h3{color:#a87400!important;font-size:22px;margin:8px 0}
+#nf div{background:#fff;border:3px double #c9a227;border-radius:18px;padding:12px;margin:10px 0;box-shadow:0 4px 10px rgba(0,0,0,.12)}
+#nf b{display:block;font-size:19px;color:#a87400}#nf p{margin:6px 0;color:#0b5d3b;font-weight:600}#nf small{color:#5b6b62}
+</style>
+<script>
+(function(){var app=document.getElementById('app');
+var N=[['🌌','তাহাজ্জুদ','ফরজের পর সর্বোত্তম নামাজ হলো রাতের নামাজ।','মুসলিম ১১৬৩'],['🌤️','চাশত (দুহা)','দুই রাকাত দুহা শরীরের জোড়াগুলোর সদকা হিসেবে যথেষ্ট হয়।','মুসলিম ৭২০'],['💧','অজুর পর দুই রাকাত','মন দিয়ে পড়লে জান্নাত ওয়াজিব হয়।','মুসলিম ২৩৪'],['🌙','সোম ও বৃহস্পতিবারের রোজা','এই দুই দিনে আমল আল্লাহর কাছে পেশ করা হয়।','তিরমিজি ৭৪৭'],['📖','কুরআন তিলাওয়াত','কিয়ামতের দিন কুরআন তার পাঠকের জন্য সুপারিশ করবে।','মুসলিম ৮০৪'],['🤲','গোপন ও নফল সদকা','সদকা গুনাহ মিটিয়ে দেয়, যেমন পানি আগুন নেভায়।','তিরমিজি ৬১৪']];
+function add(){var j=document.getElementById('pr-j');if(!j||document.getElementById('nf'))return;var d=document.createElement('div');d.id='nf';
+var F=[['নফল নামাজ',['🌌 তাহাজ্জুদ: শেষ রাতে','🌤️ চাশত: সূর্য ওঠার পরে','💧 অজুর পর ২ রাকাত'],'মুসলিম ১১৬৩, ৭২০, ২৩৪'],['নফল আমল',['🌙 সোম ও বৃহস্পতির রোজা','📖 কুরআন তিলাওয়াত','🤲 গোপনে সদকা'],'তিরমিজি ৭৪৭, ৬১৪ · মুসলিম ৮০৪']];
+d.innerHTML=F.map(function(f){return '<div><b>'+f[0]+'</b>'+f[1].map(function(t){return '<p>'+t+'</p>'}).join('')+'<small>'+f[2]+'</small></div>'}).join('');j.parentNode.insertBefore(d,j.nextSibling)}
+new MutationObserver(add).observe(app,{childList:true,subtree:true});add()})();
+</script>
+<style>#nf{display:grid;grid-template-columns:1fr 1fr;gap:10px}#nf div{margin:0!important;padding:10px 6px!important}#nf b{font-size:17px!important}#nf p{font-size:13px;line-height:1.4}#nf small{font-size:11px;display:block}</style>
+<script>
+(function(){var app=document.getElementById('app'),busy=false;
+var A='https://cdn.jsdelivr.net/npm/quran-json@3.1.2/dist/chapters/bn/',B='https://cdn.jsdelivr.net/gh/nhridoy/quran-api@71c4080c2183aa15cb60d3577c326aea515b0e99/v2/surah/';
+function urls(){var u=[];for(var i=1;i<=114;i++){u.push(A+i+'.json');u.push(B+i+'.min.json')}return u}
+function say(t){var e=document.getElementById('offm');if(e)e.textContent=t}
+function count(){return caches.open('quran').then(function(c){return Promise.all(urls().map(function(u){return c.match(u)})).then(function(r){return r.filter(Boolean).length})})}
+function status(){if(!window.caches){say('এই ব্রাউজারে অফলাইন সেভ করা যায় না।');return}count().then(function(n){say(n===228?'✅ সব ১১৪টি সূরা অফলাইনে সেভ আছে।':'সেভ হয়েছে '+Math.floor(n/2).toLocaleString('bn-BD')+'/১১৪ সূরা')})}
+function down(){if(busy||!window.caches)return;busy=true;if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();var u=urls(),i=0,fail=0;
+caches.open('quran').then(function(c){function next(){if(i>=u.length)return;var x=u[i++];return c.match(x).then(function(m){if(m)return;return fetch(x).then(function(r){if(!r.ok)throw 0;return c.put(x,r)})}).catch(function(){fail++}).then(function(){say('ডাউনলোড হচ্ছে… '+Math.floor(i/u.length*100).toLocaleString('bn-BD')+'%');return next()})}
+return Promise.all([next(),next(),next(),next()]).then(function(){var ok=0,k=1;function w(){if(k>114)return;var n=k++;return c.match(A+n+'.json').then(function(r){return r.json()}).then(function(d){var p=1,last=Math.ceil(d.verses.length/50);function pg(){var x='https://api.quran.com/api/v4/verses/by_chapter/'+n+'?words=true&language=bn&word_translation_language=bn&word_fields=text_uthmani&per_page=50&page='+p;return c.match(x).then(function(m){if(m)return;return fetch(x).then(function(r){if(!r.ok)throw 0;return c.put(x,r)})}).then(function(){if(++p<=last)return pg();ok++})}return pg()}).catch(function(){}).then(function(){say('শব্দের অর্থ নামছে… '+n.toLocaleString('bn-BD')+'/১১৪');if(ok===0&&n>=3){k=115}return w()})}return w().then(function(){window.wordsSaved=ok})})}).then(function(){busy=false;if(fail)say('কিছু অংশ নামেনি। ইন্টারনেট চালু রেখে আবার চাপুন।');else count().then(function(n){say('✅ আয়াত ও অনুবাদ অফলাইনে সেভ: '+Math.floor(n/2).toLocaleString('bn-BD')+'/১১৪ সূরা। Quran.com-এর শব্দের অর্থ সেভ: '+(window.wordsSaved||0).toLocaleString('bn-BD')+' সূরা।')})})}
+function add(){var q=document.getElementById('it-a-q'),g=document.getElementById('sg');if(!q||!g||document.getElementById('off'))return;var d=document.createElement('section');d.id='off';
+d.innerHTML='<button type="button" class="btn">⬇️ অফলাইনের জন্য সব সূরা নামান</button><p id="offm" style="margin:8px 0 0"></p>';d.querySelector('button').onclick=down;q.insertBefore(d,g.parentNode);status()}
+new MutationObserver(add).observe(app,{childList:true,subtree:true});add()})();
+</script>
 </body>
 </html>
